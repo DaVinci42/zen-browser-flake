@@ -71,7 +71,7 @@ in {
           then cfg.unwrappedPackage
           else
             self.packages.${pkgs.stdenv.hostPlatform.system}."${name}-unwrapped".override {
-              policies = cfg.policies;
+              policies = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux cfg.policies;
             };
 
         getPackage = sine:

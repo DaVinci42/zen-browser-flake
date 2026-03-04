@@ -138,9 +138,34 @@ further documentation.
 - `policies` (attrsOf anything):
 
 > [!IMPORTANT]\
-> If you're on macOS you'll need to configure
-> [programs.zen-browser.darwinDefaultsId](https://home-manager-options.extranix.com/?query=programs.firefox.darwinDefaultsId&release=master)
-> first.
+> **macOS behavior**:
+> - With the Home Manager module, policies are applied via `defaults write` to the app domain (`app.zen-browser.zen`) at **user level** (no `policies.json`, no app re-signing).
+> - Package-level `override { policies = ...; }` is **Linux-only** in this flake.
+> - For nix-darwin you must configure defaults yourself.
+>
+> **nix-darwin examples** (pick one):
+>
+> ```nix
+> {
+>   system.defaults.CustomUserPreferences = {
+>     "app.zen-browser.zen" = {
+>       DisableAppUpdate = true;
+>       DisableTelemetry = true;
+>     };
+>   };
+> }
+> ```
+>
+> ```nix
+> {
+>   system.defaults.CustomSystemPreferences = {
+>     "app.zen-browser.zen" = {
+>       DisableAppUpdate = true;
+>       DisableTelemetry = true;
+>     };
+>   };
+> }
+> ```
 
 ### Some common policies
 
